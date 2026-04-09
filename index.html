@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard — Rette in Geometria Analitica</title>
+  <meta name="description" content="100 flashcard interattive su piano cartesiano e rette. Modalità Studio, Sfoglia e Quiz. Matematica.blu 2.0 – Volume 3." />
+  <meta name="theme-color" content="#0d1b2a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <header id="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-icon">◈</span>
+        <div>
+          <div class="header-title">Geometria Analitica</div>
+          <div class="header-sub">Cap. 4 — Piano cartesiano e retta</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="pill pill-count">100 flashcard</span>
+        <span class="pill pill-book">Matematica.blu 2.0 · Vol. 3</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ TAB NAV ═══ -->
+  <nav id="tab-nav">
+    <div class="tab-nav-inner">
+      <button class="tab-btn active" data-mode="studio" onclick="showMode('studio')">
+        <span class="tab-icon">⬡</span> Studio
+      </button>
+      <button class="tab-btn" data-mode="sfoglia" onclick="showMode('sfoglia')">
+        <span class="tab-icon">⊞</span> Sfoglia
+      </button>
+      <button class="tab-btn" data-mode="quiz" onclick="showMode('quiz')">
+        <span class="tab-icon">◎</span> Quiz
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════
+       MODE: STUDIO
+  ═══════════════════════════════════ -->
+  <section id="mode-studio" class="mode-section active">
+
+    <div class="studio-layout">
+
+      <!-- Sezione filter -->
+      <div class="section-bar" id="section-bar">
+        <button class="sec-btn active" data-sec="all" onclick="setSection('all')">Tutte</button>
+        <button class="sec-btn" data-sec="1" onclick="setSection('1')">§1 Punti</button>
+        <button class="sec-btn" data-sec="2" onclick="setSection('2')">§2 Rette</button>
+        <button class="sec-btn" data-sec="3" onclick="setSection('3')">§3 Posizione</button>
+        <button class="sec-btn" data-sec="4" onclick="setSection('4')">§4 Equazione</button>
+        <button class="sec-btn" data-sec="5" onclick="setSection('5')">§5 Distanza</button>
+        <button class="sec-btn" data-sec="6" onclick="setSection('6')">§6 Luoghi</button>
+        <button class="sec-btn" data-sec="7" onclick="setSection('7')">§7 Fasci</button>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-row">
+        <div class="progress-track">
+          <div class="progress-fill" id="st-fill"></div>
+        </div>
+        <div class="progress-label" id="st-counter">1 / 100</div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-chip chip-know" id="st-know">✓ 0 note</div>
+        <div class="stat-chip chip-rev" id="st-rev">↺ 0 da ripassare</div>
+        <div class="stat-chip chip-rem" id="st-rem">· 0 rimanenti</div>
+      </div>
+
+      <!-- Flip card -->
+      <div class="flip-scene">
+        <div class="flip-card" id="flip-card" onclick="flipCard()">
+          <div class="flip-inner" id="flip-inner">
+
+            <div class="flip-face flip-front">
+              <div class="face-top">
+                <span class="type-badge" id="ft-badge"></span>
+                <span class="card-num" id="ft-num">#1</span>
+              </div>
+              <div class="face-body">
+                <div class="card-question" id="ft-q">Caricamento…</div>
+              </div>
+              <div class="face-hint">tocca per vedere la risposta</div>
+            </div>
+
+            <div class="flip-face flip-back">
+              <div class="face-top">
+                <span class="type-badge" id="fb-badge"></span>
+                <span class="answer-label">Risposta</span>
+              </div>
+              <div class="face-body">
+                <div class="card-answer" id="fb-a"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="action-row" id="st-actions" style="display:none">
+        <button class="action-btn btn-review" onclick="markCard('review')">
+          <span>↺</span> Da ripassare
+        </button>
+        <button class="action-btn btn-know" onclick="markCard('know')">
+          <span>✓</span> La so
+        </button>
+      </div>
+
+      <!-- Restart -->
+      <div class="restart-row" id="st-restart-row" style="display:none">
+        <div class="complete-msg">
+          <div class="complete-icon">◈</div>
+          <div class="complete-text">Sessione completata!</div>
+        </div>
+        <button class="restart-btn" onclick="restartStudy()">Ricomincia sessione</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       MODE: SFOGLIA
+  ═══════════════════════════════════ -->
+  <section id="mode-sfoglia" class="mode-section">
+
+    <div class="sfoglia-layout">
+
+      <div class="sfoglia-toolbar">
+        <div class="sf-filters">
+          <button class="sf-filter active" data-f="all" onclick="sfFilter('all')">Tutte (100)</button>
+          <button class="sf-filter" data-f="T" onclick="sfFilter('T')">
+            <span class="dot dot-t"></span> Teoria
+          </button>
+          <button class="sf-filter" data-f="E" onclick="sfFilter('E')">
+            <span class="dot dot-e"></span> Esercizi
+          </button>
+          <button class="sf-filter" data-f="R" onclick="sfFilter('R')">
+            <span class="dot dot-r"></span> Ragionamento
+          </button>
+        </div>
+        <div class="sf-count" id="sf-count">100 carte</div>
+      </div>
+
+      <div class="sf-grid" id="sf-grid"></div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       MODE: QUIZ
+  ═══════════════════════════════════ -->
+  <section id="mode-quiz" class="mode-section">
+
+    <!-- Setup screen -->
+    <div id="qz-setup" class="qz-setup">
+      <div class="setup-card">
+        <div class="setup-title">Configura il quiz</div>
+        <div class="setup-grid">
+          <label class="setup-label">
+            Numero di domande
+            <select id="qz-count" class="setup-select">
+              <option value="10">10</option>
+              <option value="20" selected>20</option>
+              <option value="30">30</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+          <label class="setup-label">
+            Tipo di domanda
+            <select id="qz-type" class="setup-select">
+              <option value="all">Tutte le tipologie</option>
+              <option value="T">Solo teoria</option>
+              <option value="E">Solo esercizi</option>
+              <option value="R">Solo ragionamento</option>
+            </select>
+          </label>
+          <label class="setup-label">
+            Paragrafo
+            <select id="qz-sec" class="setup-select">
+              <option value="all">Tutti i paragrafi</option>
+              <option value="1">§1 — Punti e segmenti</option>
+              <option value="2">§2 — Rette nel piano</option>
+              <option value="3">§3 — Posizione reciproca</option>
+              <option value="4">§4 — Equazione retta</option>
+              <option value="5">§5 — Distanza punto–retta</option>
+              <option value="6">§6 — Luoghi geometrici</option>
+              <option value="7">§7 — Fasci di rette</option>
+            </select>
+          </label>
+        </div>
+        <button class="start-btn" onclick="startQuiz()">Inizia quiz →</button>
+        <div class="setup-hint">Le domande sono a scelta multipla con 4 opzioni. Ogni risposta include una spiegazione.</div>
+      </div>
+    </div>
+
+    <!-- Quiz in progress -->
+    <div id="qz-main" class="qz-main" style="display:none">
+      <div class="qz-header">
+        <div class="qz-progress-track">
+          <div class="qz-progress-fill" id="qz-fill"></div>
+        </div>
+        <div class="qz-meta" id="qz-meta">1/20 · ✓ 0</div>
+      </div>
+      <div id="qz-card" class="qz-card"></div>
+      <div id="qz-next" class="qz-next" style="display:none">
+        <button class="next-btn" onclick="nextQuestion()">Prossima domanda →</button>
+      </div>
+    </div>
+
+    <!-- Result screen -->
+    <div id="qz-result" style="display:none"></div>
+
+  </section>
+
+</div><!-- #app -->
+
+<!-- Footer -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <span>Matematica.blu 2.0 – Vol. 3 – Cap. 4 · Liceo Scientifico, Terzo anno</span>
+    <span class="footer-sep">·</span>
+    <span>100 flashcard · Studio · Sfoglia · Quiz</span>
+  </div>
+</footer>
+
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
